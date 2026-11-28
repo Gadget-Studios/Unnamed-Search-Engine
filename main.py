@@ -3,9 +3,9 @@ from bs4 import BeautifulSoup
 import requests
 from urllib.parse import urldefrag, urljoin, urlparse
 """ 
-OODLESBOT PYTHON 1.0
+Crawler 2.0
 
-Copyright Stenoip Company 2026, All rights reserved
+Copyright Gadget Studios 2026, All rights reserved
 """
 url = [
     "https://stenoip.com",
@@ -13,7 +13,8 @@ url = [
     "https://books.toscrape.com",
     "https://scrapethissite.com",
     "https://webscraper.io",
-    "https://kinsta.com/blog/crawler-list/#1-googlebot"
+    # "https://kinsta.com/blog/crawler-list/#1-googlebot",
+    "https://wikipedia.org"
 ]
 
 
@@ -73,11 +74,15 @@ def crawl_and_index():
 
     
             
+            clean_title = doc.title.string.strip() if doc.title and doc.title.string else "Untitled"
+
             search_results["items"].append({
-                "title": str(title),
+                "title": clean_title,
                 "url": page_url,
-                "snippet": page_text.strip().replace("\n", " ")[:150] + "..."
+                "snippet": page_text.strip().replace("\n", " ")[:150] + "...",
+                "full_text": " ".join(page_text.lower().split())
             })
+
             # Increment the total count using simple addition
             search_results["total"] = search_results["total"] + 1
 
@@ -96,26 +101,41 @@ def crawl_and_index():
 # crawl_and_index();
 
 def search():
-    
     with open("index.json", "r") as json_file:
         index = json.load(json_file)
 
-    # print(index)
+    query_words = question.lower().split()
+    buckets = {}
 
-    
     for i in range(len(index["items"])):
-        print(" ")
-        page_title = index["items"][i]["title"]
-    
-        
-        if question.lower() in page_title.lower():
-            print("Found it at!")
-            print(page_title)
-            
-           
-            
-        else:
-            print(" ")
+        item = index["items"][i]
+        text = (item["title"] + " " + item["snippet"]).lower()
+        words = text.replace("<title>", "").replace("</title>", "").split()
+
+        count = 0
+        for q in range(len(query_words)):
+            for w in range(len(words)):
+                if query_words[q] == words[w]:
+                    count += 1
+                    break
+
+        if count != 0:
+            if count not in buckets:
+                buckets[count] = []
+            buckets[count].append(item)
+
+    if len(buckets) == 0:
+        print("No results found.")
+        return
+
+    scores = sorted(buckets.keys(), reverse=True)
+    for s in range(len(scores)):
+        score = scores[s]
+        for j in range(len(buckets[score])):
+            item = buckets[score][j]
+            print("[" + str(score) + " matches] " + item["title"] + " - " + item["url"])
+
+
     
     
         
