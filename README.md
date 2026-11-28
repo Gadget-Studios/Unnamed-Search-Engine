@@ -7,3 +7,8 @@ If you (Joethebeast-coder) will like to edit the code and assist me to create a 
   - (JavaScript DOM)[https://www.khanacademy.org/computing/computer-programming/html-css-js/js-and-the-dom/pt/the-dom-document-object-model]
 
 You will also need VS code as the Mu Editor does not contain BS4 unfortunately.
+
+---
+References: 
+  1. https://www.meilisearch.com/blog/python-search-engine
+  2. https://beautiful-soup-4.readthedocs.io/en/latest/
