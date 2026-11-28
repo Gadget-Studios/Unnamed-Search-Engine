@@ -11,4 +11,4 @@ You will also need VS code as the Mu Editor does not contain BS4 unfortunately.
 ---
 References: 
   1. https://www.meilisearch.com/blog/python-search-engine
-  2. https://beautiful-soup-4.readthedocs.io/en/latest/ (Yes, I know this site is A.I generated)
+  2. https://www.youtube.com/watch?v=cY7pE7vX6MU
